@@ -14,6 +14,8 @@
     query: '',      // kata kunci pencarian
   };
 
+  let viewSeq = 0; // penanda request terbaru (mencegah tampilan tertukar)
+
   const $ = (id) => document.getElementById(id);
   const el = {
     bucketList: $('bucketList'), usage: $('usage'), breadcrumb: $('breadcrumb'), panel: $('panel'),
@@ -206,10 +208,14 @@
       el.panel.innerHTML = '<div class="empty">Belum ada bucket. Klik <b>+ Buat bucket</b> untuk memulai.</div>';
       return;
     }
+    const seq = ++viewSeq; // abaikan respon lama kalau user sudah pindah bucket/folder
+    const { bucket, path } = state;
     try {
-      const data = await api('list', { params: { bucket: state.bucket, path: state.path } });
+      const data = await api('list', { params: { bucket, path } });
+      if (seq !== viewSeq || bucket !== state.bucket || path !== state.path) return;
       renderItems(data.items);
     } catch (e) {
+      if (seq !== viewSeq) return;
       // folder mungkin sudah dihapus -> kembali ke root bucket
       if (state.path) { state.path = ''; return loadFolder(); }
       el.panel.innerHTML = `<div class="empty">${esc(e.message)}</div>`;
@@ -369,13 +375,14 @@
   function clearSearch() { state.query = ''; el.search.value = ''; }
 
   async function runSearch() {
+    const seq = ++viewSeq;
     const q = state.query;
     const all = el.searchAll.checked || !state.bucket;
     const scope = all ? 'semua bucket' : state.bucket;
     el.breadcrumb.innerHTML = `Hasil pencarian <span class="sep">/</span> <a data-path="">kembali</a>`;
     try {
       const data = await api('search', { params: all ? { q } : { q, bucket: state.bucket } });
-      if (q !== state.query) return; // hasil kedaluwarsa
+      if (seq !== viewSeq || q !== state.query) return; // hasil kedaluwarsa
       const head = `<div class="panel-head"><span>Kata kunci <strong>"${esc(q)}"</strong> di ${esc(scope)}</span><span>${data.count} hasil ditemukan</span></div>`;
       if (!data.count) {
         el.panel.innerHTML = head + `<div class="empty">Tidak ada file atau folder dengan nama yang mengandung "${esc(q)}".</div>`;
