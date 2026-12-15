@@ -1,0 +1,13 @@
+{
+  "name": "bucket-storage",
+  "version": "1.0.0",
+  "description": "Aplikasi simulasi Bucket Storage - UAS Cloud Computing (Vercel + Vercel Blob)",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}

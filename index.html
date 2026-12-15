@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bucket Storage</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3v12c0 1.7-3.6 3-8 3s-8-1.3-8-3V6zm2 0c0 .6 2.5 1.5 6 1.5S18 6.6 18 6s-2.5-1.5-6-1.5S6 5.4 6 6zm0 2.6V12c0 .6 2.5 1.5 6 1.5s6-.9 6-1.5V8.6c-1.5.6-3.6.9-6 .9s-4.5-.3-6-.9zm0 6V18c0 .6 2.5 1.5 6 1.5s6-.9 6-1.5v-3.4c-1.5.6-3.6.9-6 .9s-4.5-.3-6-.9z"/></svg>
+        <span>Bucket Storage</span>
+      </div>
+      <button class="btn btn-primary btn-block" id="btnCreateBucket">+ Buat bucket</button>
+      <nav class="bucket-list" id="bucketList" aria-label="Daftar bucket"></nav>
+      <div class="sidebar-footer" id="usage">Memuat...</div>
+    </aside>
+
+    <!-- ============ MAIN ============ -->
+    <main class="main">
+      <header class="toolbar">
+        <div class="crumbs" id="breadcrumb"></div>
+        <div class="actions">
+          <div class="search">
+            <input type="search" id="searchInput" placeholder="Cari nama file..." autocomplete="off">
+            <label class="scope" title="Cari di semua bucket">
+              <input type="checkbox" id="searchAll" checked> Semua bucket
+            </label>
+          </div>
+          <button class="btn" id="btnNewFolder">Folder baru</button>
+          <button class="btn btn-primary" id="btnUpload">Unggah file</button>
+          <button class="btn btn-danger" id="btnDeleteBucket">Hapus bucket</button>
+          <input type="file" id="fileInput" multiple accept=".pdf,.docx,.xlsx,.jpg,.jpeg" hidden>
+        </div>
+      </header>
+
+      <section class="dropzone" id="dropzone">
+        Seret file ke sini untuk mengunggah ke <strong id="dropTarget">-</strong>
+        <small>Format: PDF, DOCX, XLSX, JPG &middot; maks 4 MB per file</small>
+      </section>
+
+      <div class="progress" id="progress" hidden><div class="bar" id="progressBar"></div><span id="progressText"></span></div>
+
+      <section class="panel" id="panel">
+        <div class="empty">Pilih atau buat bucket terlebih dahulu.</div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Dialog input / konfirmasi -->
+  <dialog id="dialog">
+    <form method="dialog" id="dialogForm">
+      <h3 id="dialogTitle"></h3>
+      <p id="dialogText"></p>
+      <input type="text" id="dialogInput" autocomplete="off">
+      <small id="dialogHint"></small>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="dialogCancel">Batal</button>
+        <button type="submit" class="btn btn-primary" id="dialogOk">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toasts" id="toasts"></div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
